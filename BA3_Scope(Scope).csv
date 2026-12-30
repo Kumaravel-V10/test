@@ -1,0 +1,17 @@
+Feature No,Requirements,Sub Feature ID,Features,User Story Signoff Target Date,Drop,Remarks,API Delivered Date,Priority,Status
+F1.75,F1.75 - Personalization - Prime Booking,F1.75.5,Standalone Ancillary discount in MMB cross sell – seatmap,30-Nov-26,BA3.0,This is covered by default in design. Only testing is required,Dec-25,P1,Ready
+F1.75,F1.75 - Personalization - Prime Booking,F1.75.6,Standalone Ancillary discount in MMB cross sell – Service list,30-Nov-26,BA3.0,This is covered by default in design. Only testing is required,Dec-25,P1,Ready
+F1.75,F1.75 - Personalization - Prime Booking,F1.75.7,Bundle discount- Prime booking- seatmap,30-Nov-26,BA3.0,This is covered by default in design. Only testing is required,Jul-26,P1,Ready
+F1.75,F1.75 - Personalization - Prime Booking,F1.75.8,Bundle discount- Prime booking- service list,30-Nov-26,BA3.0,This is covered by default in design. Only testing is required,Jul-26,P1,Ready
+F1.75,F1.5 - SC_F2_5//Display_&_Select_Ancillary,F1.75.9,Standalone ancillary highlighting – prime booking – service list,30-Nov-26,BA3.0,Solution is ready.,Jul-26,P1,Ready
+F1.75,F1.5 - SC_F2_5//Display_&_Select_Ancillary,F1.75.10,Standalone ancillary Ranking – prime booking – service list,30-Nov-26,BA3.0,Solution is ready. But AY wanted system configurations to continue,Jul-26,P1,Ready
+F1.1,F1.1 - SC_F2_1//Search Criteria_Offer Search,F1.1.11,Multi city booking with Find More Flights,15-Dec-26,BA3.0,Solution is Ready. AY Agreed. Understanding of Find More Flights is still open,Awaiting Find More Flights End Point. ETA - Nov'26,P2,Ready
+F1.18,F1.18-SC_F2_24//Ability to request and display corporate fare ,F1.18.1,Display corporate fare type,30-Nov-26,BA3.0,,Jul-26,P2,Ready
+F1.18,F1.18-SC_F2_24//Ability to request and display corporate fare ,F1.18.2,Ability to request specific corporate offers for ancillaries & Seats using CLID,30-Nov-26,BA3.0,"New Requirement. Awaiting updates for 1A. 
+Internal PTR exist for 1A. ",,P3,In Progress
+F1.52,F1.52 - SC_F2_63//Rfnd_Voluntary_Full,F1.52.2,Cancel & Refund - Dynamic Waiver,30-Mar-27,BA3.0,"NOT STARTED, MOCK API NOT AVAILABLE",,P3,Not Started
+F1.52,F1.52 - SC_F2_63//Rfnd_Voluntary_Full,F1.52.3,Cancel & Refund - Order with already checked in segment,30-Mar-27,BA3.0,"NOT STARTED, MOCK API NOT AVAILABLE",,P3,Not Started
+F1.75,F1.75 - Personalization - Prime Booking,F1.75.11,Bundle highlighting – prime booking – service list,30-Mar-27,BA3.0,"NOT STARTED, MOCK API NOT AVAILABLE",Feb-27,P3,Not Started
+F1.75,F1.75 - Personalization - Prime Booking,F1.75.12,Bundle Ranking – prime booking – service list,30-Mar-27,BA3.0,"NOT STARTED, MOCK API NOT AVAILABLE",Feb-27,P3,Not Started
+SC_F2_14,F1.13 - SC_F2_14//Notify_Order_Confirmation,F1.13.1,Ability to Resend Order confirmation details,30-Mar-27,BA3.0,"Need to revisit the API functionality once migration is completed.
+User Stories Not Started",,P3,Not Started

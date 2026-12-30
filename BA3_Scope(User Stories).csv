@@ -1,0 +1,458 @@
+Story ID,Title,Functional Requirement,Business Value,Acceptance Criteria,Requirements,Sub Feature ID
+US-Config-19,Configure Multi-City Bound Limits,I want the system to support configurable Multi-City bound limits,So that airlines can control the number of bounds allowed in a Multi-City itinerary within the limits supported by the underlying search service.,"AC1: Configure Multi-City Bound Limits
+GIVEN the system supports a defined minimum and maximum number of bounds
+WHEN an airline configures the Multi-City bound limits
+THEN the system shall allow the airline to configure the minimum and maximum number of bounds within the supported range.
+
+AC2: Support Future Bound Capabilities
+GIVEN the supported Multi-City bound range changes in the future
+WHEN the airline updates the configuration
+THEN the system shall support the updated limits without requiring code changes.",F1.1 - SC_F2_1//Search Criteria_Offer Search,F1.1.4
+US-Multi-City-01,Flight Search - Multi-City,I want the system to support Multi-City trip planning,So that I can create and search itineraries containing multiple travel bounds based on customer travel requirements.,"AC1: Select Multi-City Trip Type
+GIVEN the Agent is creating a flight search
+WHEN the Agent selects Multi-City (MC) as the Trip Type
+THEN the system shall display the Multi-City search page.
+
+AC2: Display Multi-City Travel Bounds
+GIVEN Multi-City Trip Type is selected
+WHEN the search page is displayed
+THEN the system shall display the configured number of travel bounds, each containing Departure, Arrival, and Travel Date fields.
+
+AC3: Support Open Jaw Itineraries
+GIVEN the itinerary contains two bounds
+WHEN the Agent enters valid itinerary details
+THEN the system shall support the itinerary as a valid Open Jaw journey.
+
+AC4: Support Standard Search Components
+GIVEN the Agent is creating a Multi-City itinerary
+WHEN the Multi-City search page is displayed
+THEN the system shall support the same Origin, Destination, Travel Date, Fare Family, Passenger Type (PTC), Passenger Count, Discount Code, Loyalty Program, Loyalty Number, and Promo Code search components available in the One-Way and Round-Trip search experience.",F1.1 - SC_F2_1//Search Criteria_Offer Search,F1.1.4
+US-Multi-City-02,Process Open Jaw and Multi-City Searches,I want the system to process Open Jaw and Multi-City itineraries appropriately,So that the system can use the appropriate search capability based on the itinerary structure and return eligible flight offers.,"AC1: Process Open Jaw Searches
+GIVEN a valid itinerary contains exactly two bounds
+WHEN the Agent submits the search request
+THEN the system shall process the itinerary as an Open Jaw search using the air-bounds service.
+
+AC2: Process Multi-City Searches
+GIVEN a valid itinerary contains three or more bounds
+WHEN the Agent submits the search request
+THEN the system shall process the itinerary as a Multi-City search using the air-offers service.
+
+AC3: Return Eligible Flight Offers
+GIVEN the itinerary has been processed successfully
+WHEN the search response is received
+THEN the system shall return the eligible flight offers applicable to the itinerary.
+
+AC4: Hide Service Selection from the Agent
+GIVEN the Agent submits a valid search request
+WHEN the system processes the itinerary
+THEN the selection of the underlying search service shall be handled automatically by the system without requiring any action from the Agent.",F1.1 - SC_F2_1//Search Criteria_Offer Search,F1.1.4
+US-Multi-City-03,Validate Multi-City Search Criteria,I want the system to validate the Multi-City itinerary details before processing the search,So that only valid Multi-City and Open Jaw itineraries are processed and eligible flight offers are returned.,"AC1: Apply Standard Search Validations
+GIVEN the Agent has entered the Multi-City search criteria
+WHEN the search is submitted
+THEN the system shall apply the same validations used for One-Way and Round-Trip searches for Origin, Destination, Fare Family, Passenger Type (PTC), Passenger Count, Loyalty Program, Loyalty Membership Number, Discount Code, and Promo Code information.
+
+AC2: Validate Travel Dates
+GIVEN a Multi-City itinerary contains multiple travel bounds
+WHEN the Agent enters the travel dates
+THEN each travel date shall be the same as or later than the previous travel bound's date.
+
+AC3: Process Valid Search Request
+GIVEN all validations have been successfully completed
+WHEN the Agent submits the search
+THEN the system shall process the itinerary and return eligible flight offers.",F1.1 - SC_F2_1//Search Criteria_Offer Search,F1.1.4
+US-Multi-City-04,Select Commercial Fare Family and Fare Family,I want the system to display the available Commercial Fare Families and Fare Families for a Multi-City itinerary,So that I can select the most appropriate fare option before beginning flight selection.,"AC1: Display Available Cabins
+GIVEN eligible offers are available for the searched itinerary
+WHEN the Cabin selection page is displayed
+THEN the system shall display the Cabins available for the itinerary.
+
+AC2: Auto-Select Single Available Cabin
+GIVEN only one Cabin is available for the itinerary
+WHEN the Cabin selection page is displayed
+THEN the system shall automatically select the available Cabin,
+AND proceed directly to Fare Family selection.
+
+AC3: Select Cabin
+GIVEN multiple Cabins are available for the itinerary
+WHEN the available Cabins are presented
+THEN the system shall provide the lowest available total price for each Cabin
+AND upon Cabin selection, the Fare Families available within the selected Cabin shall be provided.
+
+
+AC4: Select Fare Family
+GIVEN one or more Fare Families are available within the selected Cabin
+WHEN the available Fare Families are presented
+THEN the system shall provide the lowest available total price for each Fare Family
+AND upon Fare Family selection, the guided flight selection shall begin for the first bound.",F1.1 - SC_F2_1//Search Criteria_Offer Search,F1.1.4
+US-Multi-City-05,Guided Flight Selection,I want to select flights sequentially for each bound of a Multi-City itinerary,So that I can progressively build a valid itinerary based on the available flight combinations.,"AC1: Determine Eligible Flight Options
+GIVEN a Cabin and Fare Family have been selected
+AND flight options may have been selected for preceding bounds
+WHEN the available options for the current bound are determined
+THEN the system shall consider only combinations matching the selected Cabin and Fare Family
+AND, where preceding bound selections exist, containing all flight options selected for those preceding bounds.
+
+AC2: Display Flight Options
+GIVEN a Cabin and Fare Family have been selected
+WHEN guided flight selection begins for a bound
+THEN the system shall provide the eligible flight options for that bound
+AND each option shall represent the complete flight sequence applicable to the bound.
+
+AC3: Group Eligible Flight Options
+GIVEN multiple eligible combinations remain for the current bound
+WHEN the flight options are determined
+THEN combinations containing the same flight sequence for the current bound shall be represented as a single flight option.
+
+AC4: Select Flight Option
+GIVEN flight options are available for a bound
+WHEN the Agent selects a flight option
+THEN the selected flight option shall be considered when determining eligible combinations for subsequent bounds
+AND the system shall determine the eligible flight options for the next bound.
+AC5: Determine Lowest Price for Each Flight Option
+GIVEN multiple eligible combinations contain the same flight option
+WHEN the price for the flight option is determined
+THEN the lowest total price within the selected Fare Family shall be used for that flight option.
+
+AC6: Display Price Difference
+GIVEN eligible flight options are available for the current bound
+WHEN the Agent reviews the flight options
+THEN the system shall provide the price difference of each option compared with the lowest available itinerary price for the selected Fare Family.
+
+AC7: Provide Stops and Layover Information
+GIVEN eligible flight options are available for the current bound
+WHEN the flight options are provided
+THEN the applicable stop information shall be provided
+AND layover information shall be provided for flight options containing connections.
+
+AC8: Update Subsequent Bounds
+GIVEN a previously selected flight option is changed
+WHEN the updated selection is confirmed
+THEN the system shall determine the eligible flight options for all subsequent bounds again
+AND update the applicable pricing.
+
+AC9: Complete Flight Selection
+GIVEN flight options have been selected for all bounds
+WHEN the final bound selection is completed
+THEN the system shall identify the matching itinerary for the complete selected flight combination
+AND proceed to itinerary review.",F1.1 - SC_F2_1//Search Criteria_Offer Search,F1.1.4
+US-Multi-City-06,Review and Update Selected Itinerary,I want to review the selected Multi-City itinerary,So that agents can review and refine the selected itinerary before it is converted into a booking Cart.,"AC1: Display Selected Itinerary
+GIVEN flights have been selected for all bounds
+WHEN the itinerary review page is displayed
+THEN the system shall display the selected itinerary, including flight details, Cabin, Fare Family, and itinerary pricing.
+
+AC2: Navigate Back to the Previous Step
+GIVEN the itinerary review page is displayed
+WHEN the Agent selects Previous
+THEN the system shall return the Agent to the immediately preceding guided selection step while retaining the previously selected itinerary details.
+
+AC3: Modify Itinerary
+GIVEN the itinerary review page is displayed
+WHEN the Agent selects Modify
+THEN the system shall restart the guided flight selection process from the Cabin and Fare Family selection step.
+
+AC4: Display Available Upgrades
+GIVEN flights have been selected for all bounds
+WHEN upgrade options are determined
+THEN the system shall identify higher Fare Family options available for the same selected flight combination
+AND provide the applicable price difference for each eligible upgrade.
+
+AC5: Apply Upgrade Selection
+GIVEN an upgrade option has been selected
+WHEN the itinerary is updated
+THEN the selected upgrade shall apply to the complete itinerary
+AND the selected upgrade shall be applied consistently across all bounds
+AND the itinerary pricing shall be updated accordingly.
+
+AC6: Continue Without Upgrade
+GIVEN upgrade options are available
+WHEN the Agent chooses not to select any upgrade
+THEN the system shall retain the existing itinerary and pricing.
+
+AC7: Add Itinerary to Cart
+GIVEN the Agent has completed the itinerary review
+WHEN the itinerary is added to the Cart
+THEN the final selected itinerary and associated pricing shall be used to create the Cart
+AND the corresponding selected offer shall be passed to the Cart.",F1.1 - SC_F2_1//Search Criteria_Offer Search,F1.1.4
+US-Multi-City-07,Review Multi-City Cart,I want to review the Multi-City Cart,So that the Agent can review the finalized itinerary and pricing details before moving to passenger information and subsequent booking activities.,"AC1: Display Final Selected Itinerary
+GIVEN the final Multi-City itinerary has been added to the Cart
+WHEN the Cart is displayed
+THEN the Cart shall contain the flight combination and Fare Family confirmed during itinerary review
+AND the complete selected itinerary for all bounds shall be displayed.
+
+AC2: Display Flight and Fare Information
+GIVEN the Cart is displayed
+WHEN the Agent reviews the itinerary
+THEN the system shall display the selected flights, Cabin, Fare Family, and itinerary pricing details.
+
+AC3: Display Pricing Breakdown
+GIVEN the Cart contains a selected itinerary
+WHEN the Agent reviews the pricing details
+THEN the system shall display the applicable fare, taxes, fees, and total itinerary amount.
+
+AC4: Support Cart Modification
+GIVEN the Cart contains a Multi-City itinerary
+WHEN the Agent selects Modify Itinerary
+THEN the system shall restart the Multi-City guided selection process from the Cabin and Fare Family selection step.
+
+AC5: Proceed with Booking Workflow
+GIVEN the Cart has been reviewed
+WHEN the Agent selects Continue
+THEN the system shall proceed with the standard booking workflow applicable to the selected itinerary.",F1.1 - SC_F2_1//Search Criteria_Offer Search,F1.1.4
+US_POFFER_03,Display Ranked Ancillaries for All Passengers Across All Flights,"As an agent,
+ I want ancillary services to follow the API ranking for all passengers across all flights,",so that the services are shown in the relevant ranked order for the complete scope.,"  Given the Services Catalogue returns ancillary services with displayOrder
+  And all passengers are in scope
+  And all flights are in scope
+  When the ancillary services are displayed
+  Then the displayOrder values for all passengers and all flights shall be considered
+  And for each ancillary service, the lowest displayOrder within the scope shall determine its position
+  And the ancillary services shall be ordered in ascending order of displayOrder",F1.75- Enabled Personalized Offer,F1.75.10
+US_POFFER_04,Display Ranked Ancillaries for All Passengers on a Single Flight,"As an agent,
+ I want ancillary services to follow the API ranking for all passengers on a single flight,",so that the services are shown in the relevant ranked order for that flight.,"Given the Services Catalogue returns ancillary services with displayOrder
+  And all passengers are in scope
+  And a single flight is in scope
+  When the ancillary services are displayed
+  Then only the displayOrder values applicable to that flight shall be considered
+  And for each ancillary service, the lowest displayOrder across all passengers in scope shall determine its position
+  And the ancillary services shall be ordered in ascending order of displayOrder",F1.75- Enabled Personalized Offer,F1.75.10
+US_POFFER_05,Display Ranked Ancillaries for a Single Passenger Across All Flights,"As an agent,
+ I want ancillary services to follow the API ranking for the flight in view across all passengers,",so that the service order reflects the ranking received for that flight and passenger scope.," Given the Services Catalogue returns ancillary services with displayOrder
+  And one flight is in view
+  And all passengers are in scope
+  When the ancillary services are displayed
+  Then displayOrder values from flights outside the scope shall not be considered
+  And the applicable displayOrder values across all passengers shall be considered
+  And for each ancillary service, the lowest applicable displayOrder shall determine its position
+  And the ancillary services shall be ordered in ascending order of displayOrder",F1.75- Enabled Personalized Offer,F1.75.10
+US_POFFER_06,Display Ranked Ancillaries for a Single Passenger on a Single Flight,"As an agent,
+ I want ancillary services to follow the API ranking for one passenger on one flight,",so that the services are shown in the exact ranked order provided for that passenger and flight.,"Given the Services Catalogue returns ancillary services with displayOrder
+  And one passenger is in scope
+  And one flight is in scope
+  When the ancillary services are displayed
+  Then only the displayOrder applicable to that passenger and flight shall be considered
+  And each ancillary service shall use its applicable displayOrder directly
+  And the ancillary services shall be ordered in ascending order of displayOrder",F1.75- Enabled Personalized Offer,F1.75.10
+US_POFFER_07,Use System Ranking When API Ranking Is Unavailable,"As an agent,
+ I want ancillary services without an API ranking to follow the system ranking,
+",so that those services can still be displayed in a defined order.,"Given multiple ancillary services are returned without displayOrder
+  And system ranking exists for those ancillary services
+  When the ancillary services are displayed
+  Then those ancillary services shall be ordered according to system ranking",F1.75- Enabled Personalized Offer,F1.75.10
+US_POFFER_08,Configure Ancillary Ranking Priority,"As a business administrator,
+ I want the ranking priority to be configurable,",so that the system can determine which ranking takes precedence when both API ranking and system ranking are available.,"Scenario: System ranking is configured as the priority
+    Given the ranking priority is configured as system ranking
+    And both API ranking and system ranking are available
+    When the ancillary services are displayed
+    Then system ranking shall take precedence
+    And the ancillary services shall be ordered according to system ranking
+Scenario: API ranking is configured as the priority
+    Given the ranking priority is configured as API ranking
+    And both API ranking and system ranking are available
+    When the ancillary services are displayed
+    Then API ranking shall take precedence
+    And the ancillary services shall be ordered according to API ranking
+
+By Default - System ranking is configured",F1.75- Enabled Personalized Offer,F1.75.10
+US_POFFER_09,Dynamically Update Ancillary Ranking Based on Scope,"As an agent,
+ I want the ancillary service ranking to dynamically update when the passengers shown or flights in view change,",so that I always see the service order relevant to the current scope.,"
+  Scenario: Change from all passengers to one passenger
+    Given all passengers are shown
+    And one or more flights are in view
+    And ancillary services are displayed according to the applicable API ranking
+    When the scope changes to one passenger
+    Then only the API ranking applicable to that passenger and the flights in view shall be considered
+    And the ancillary service order shall be updated accordingly
+
+  Scenario: Change from one passenger to all passengers
+    Given one passenger is shown
+    And one or more flights are in view
+    And ancillary services are displayed according to the applicable API ranking
+    When the scope changes to all passengers
+    Then the API ranking applicable to all passengers and the flights in view shall be considered
+    And the ancillary service order shall be updated accordingly
+
+  Scenario: Change from all flights to one flight
+    Given one or more passengers are shown
+    And all flights are in view
+    And ancillary services are displayed according to the applicable API ranking
+    When the scope changes to one flight
+    Then only the API ranking applicable to the passengers shown and that flight shall be considered
+    And the ancillary service order shall be updated accordingly
+
+  Scenario: Change from one flight to all flights
+    Given one or more passengers are shown
+    And one flight is in view
+    And ancillary services are displayed according to the applicable API ranking
+    When the scope changes to all flights
+    Then the API ranking applicable to the passengers shown and all flights shall be considered
+    And the ancillary service order shall be updated accordingly
+
+  Scenario: Change both passenger and flight scope
+    Given ancillary services are displayed for the current passengers shown and flights in view
+    When both the passengers shown and flights in view change
+    Then only the API ranking applicable to the resulting passenger and flight scope shall be considered
+    And the ancillary service order shall be updated accordingly
+
+  Scenario: Change to one passenger and one flight
+    Given multiple passengers are shown
+    And multiple flights are in view
+    When the scope changes to one passenger and one flight
+    Then only the API ranking applicable to that passenger and flight shall be considered
+    And the ancillary services shall follow the API order for that passenger and flight",F1.75- Enabled Personalized Offer,F1.75.10
+US_POFFER_10,Highlight Services Based on API Indicator,"As an agent,
+ I want services identified for highlighting to be visually distinguished,",so that I can easily identify those services while reviewing the available ancillaries.,"Given the Services API returns a service with isHighlighted set to true
+    When the service is displayed
+    Then the service shall be highlighted
+Given a service is applicable to multiple passenger and flight combinations
+    And isHighlighted is true for one passenger and flight combination
+    And isHighlighted is false for another passenger and flight combination
+    When the services are displayed
+    Then only the service instance where isHighlighted is true shall be highlighted
+Given a service is identified for highlighting
+    When the services are displayed
+    Then highlighting shall not change the ordering of the service
+    And the service ordering shall continue to follow the applicable ranking rules",F1.75- Enabled Personalized Offer,F1.75.9
+US_POFFER_11,Display Personalized Discounted Seat Pricing in Prime & Post Booking,"As an Agent
+I want to view personalized discounted seat prices and discount code reason during seat selection in the Prime & Post booking",So that I can offer eligible discounted seats to customers and ensure accurate pricing throughout the Booking & manage booking journey.,"GIVEN the API response returns a personalized discounted price for a seat
+WHEN the seat is presented during seat selection
+THEN the system shall display the personalized discounted price for that seat.
+
+GIVEN the API response returns a personalized discount for a seat
+WHEN the seat is presented during seat selection
+THEN the system shall indicate that a discount is applicable to that seat.
+
+GIVEN the API response contains a discount reason code for a discounted seat
+WHEN the discounted seat is presented during seat selection
+THEN the system shall display the discount reason associated with that seat.",F1.75- Enabled Personalized Offer,F1.75.5
+US_POFFER_12,Display Personalized Discounted Service Pricing in Prime & Post Booking,"As an Agent
+I want to view personalized discounted ancillary service prices  and discount code reason in the Prime and post booking Service List",So that I can offer eligible services  to customers and ensure accurate pricing throughout the booking & post booking journey.,"GIVEN the API response returns a personalized discounted price for an ancillary
+WHEN the seat is presented during ancillary selection
+THEN the system shall display the personalized discounted price for that ancillary.
+
+GIVEN the API response returns a personalized discount for an ancillary
+WHEN the seat is presented during ancillary selection
+THEN the system shall indicate that a discount is applicable to that ancillary.
+
+GIVEN the API response contains a discount reason code for a discounted ancillary
+WHEN the discounted seat is presented during ancillary selection
+THEN the system shall display the discount reason associated with that ancillary.",F1.75- Enabled Personalized Offer,F1.75.6
+US_POFFER_13,Display Bundle Discount on Seat Pricing in Prime & Post Booking,"As a Service Center Agent,
+I want the bundle discount and discount code reason to be displayed for the eligible seats in the Prime & Post booking",So that I can clearly identify the seat benefit available through the selected bundle,"GIVEN the API response returns a personalized discounted price for a seat bundle
+WHEN the seat is presented during seat bundle selection
+THEN the system shall display the personalized discounted price for that seat bundle.
+
+GIVEN the API response returns a personalized discount for an seat bundle
+WHEN the seat is presented during seat bundle selection
+THEN the system shall indicate that a discount is applicable to that seat bundle.
+
+GIVEN the API response contains a discount reason code for a discounted ancillary
+WHEN the discounted seat is presented during seat bundle selection
+THEN the system shall display the discount reason associated with that seat bundle.",F1.75- Enabled Personalized Offer,F1.75.7
+US_POFFER_14,Display Bundle Discount in Service Pricing in Prime & Post Booking,"As a Service Center Agent,
+ I want the bundle discount and discount code reason  to be displayed for eligible ancillary services in the Prime and Post Booking",So that I can clearly identify the service benefits available through the selected bundle.,"GIVEN the API response returns a personalized discounted price for an ancillary bundle
+WHEN the seat is presented during ancillary bundle selection
+THEN the system shall display the personalized discounted price for that ancillary bundle.
+
+GIVEN the API response returns a personalized discount for an ancillary bundle
+WHEN the seat is presented during ancillary bundle selection
+THEN the system shall indicate that a discount is applicable to that ancillary bundle.
+
+GIVEN the API response contains a discount reason code for a discounted ancillary bundle
+WHEN the discounted seat is presented during ancillary bundle selection
+THEN the system shall display the discount reason associated with that ancillary bundle.",F1.75- Enabled Personalized Offer,F1.75.8
+US-CORPORATE-01,Corporate code validation,"As an airline agent
+ I want to enter a Corporate Code of up to 20 alphanumeric characters,",So that I can provide a valid Corporate Code during the booking process,"AC1: Valid Corporate Code
+GIVEN the user is entering a Corporate Code
+WHENthe code contains 1 to 20 alphanumeric characters (A–Z, a–z, 0–9)
+THEN the system should accept the Corporate Code.
+
+AC2: Maximum Length Validation
+Given the user is entering a Corporate Code
+When the code reaches 20 characters
+Then the system should not allow more than 20 characters.
+
+Scenario 3: Invalid Characters
+Given the user is entering a Corporate Code
+When the code contains special characters or spaces
+Then the system should reject the invalid input and display an appropriate validation message.
+Message Suggestion: Corporate Code can contain up to 20 alphanumeric characters
+",F1.18-SC_F2_24//Ability to request and display corporate fare,F1.18.1
+US-CORPORATE-02,Display Corporate Fare Information and Status,"As an Airline Agent,
+ I want the system to display the corporate fare information and indicate whether a corporate fare is applied to the fare,",so that I can clearly identify the corporate fare status while reviewing available fares.,"AC1: GIVEN the shopping response indicates that a corporate fare is applied to a fare
+WHEN the fare is presented to the Agent
+THEN the system shall indicate that the corporate fare is applied.
+
+AC2:GIVEN the shopping response indicates that a corporate fare is not applied to a fare
+WHEN the fare is presented to the Agent
+THEN the system shall indicate that the corporate fare is not applied.
+
+AC3:
+GIVEN multiple fares are returned in the shopping response
+AND the corporate fare applicability differs between the fares
+WHEN the fares are displayed
+THEN each fare shall indicate whether the Corporate Fare is Applied or Not Applied based on the shopping response.",F1.18-SC_F2_24//Ability to request and display corporate fare,F1.18.1
+US-CORPORATE-03,Display corporate fare in the Cart,"
+As a Service Center Agent,
+I want the selected Corporate Fare details to remain visible in the cart
+","
+So that I can identify the corporate fare selected for the customer.
+","
+AC1: Display corporate fare in the Cart
+GIVEN the agent selects an applicable Corporate Fare from the flight search results
+WHEN the selected flight is added to the booking
+THEN the selected fare should continue to be identified as a Corporate Fare
+
+",F1.18-SC_F2_24//Ability to request and display corporate fare,F1.18.1
+US-CORPORATE-04,"
+Display Corporate Fare in Retrieved Cart
+","
+As a Service Center Agent,
+I want the Corporate Fare details to remain visible when I retrieve an existing cart,
+",So that I can continue servicing the booking with the correct fare information.,"
+AC1: Display Corporate Fare in Retrieved Cart
+GIVEN the agent has selected a Corporate Fare
+WHEN the agent retrieves the existing cart
+THEN the Corporate Fare identification should remain visible
+
+",F1.18-SC_F2_24//Ability to request and display corporate fare,F1.18.1
+US-CORPORATE-05,"
+Display corporate Fare Information During Order Review
+","
+As a Service Center Agent,
+I want to view the available corporate  fare information during check out
+",So that I can verify the selected corporate fare before proceeding with the booking,"
+AC1: Display corporate Fare Information During Order Review
+GIVEN the agent has selected a Corporate Fare
+WHEN the agent proceeds to the check out
+THEN the available Fare Class should be visible in the fare details
+AND the agent should be able to review the corporate  fare information before completing the booking.
+",F1.18-SC_F2_24//Ability to request and display corporate fare,F1.18.1
+US-CORPORATE-06,"
+Display corporate Fare indication in Retrieved Booking
+","
+As a Service Center Agent,
+I want to view the available fare information when retrieving an existing booking
+","
+So that I can identify the fare details while servicing the customer's booking.
+","AC1: Display corporate Fare indication in Retrieved Booking
+GIVEN a booking was created using a Corporate Fare
+WHEN the agent retrieves the booking using the PNR
+THEN the available Fare Class should be displayed within the applicable flight/fare details
+",F1.18-SC_F2_24//Ability to request and display corporate fare,F1.18.1
+US-CLID-01,Display CLID from the Order retrieved,"I want the system to display the Corporate Loyalty Identifier (CLID) information associated with a retrieved booking,",So that agents can easily identify corporate bookings and recognize the corporate benefits and servicing rules applicable to the Order.,"AC1: Display CLID Information
+GIVEN an Order has been successfully retrieved
+WHEN the retrieved Order response contains CLID information
+THEN the system shall display the CLID information returned in the response.
+
+AC2: Notify Agent of Corporate Booking
+GIVEN CLID information is present in the retrieved Order response
+WHEN the Order details are displayed
+THEN the system shall notify the Agent that the booking contains Corporate Loyalty Identifier (CLID) information.
+
+AC3: Display CLID as Read-Only
+GIVEN CLID information is displayed within the retrieved Order
+WHEN the Agent views the Order details
+THEN the CLID information shall be displayed as read-only and shall not be editable.
+
+AC4: Handle Orders Without CLID
+GIVEN an Order has been successfully retrieved
+WHEN no CLID information is present in the retrieved Order response
+THEN the system shall continue to display the Order details without displaying the CLID notification.",F1.18-SC_F2_24//Ability to request and display corporate fare,F1.18.2
+,,,,,,
